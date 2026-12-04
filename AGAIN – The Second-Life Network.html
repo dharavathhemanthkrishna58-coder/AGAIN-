@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#14532d">
+<title>AGAIN – The Second-Life Network</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>:root{--d:#14532d;--m:#16a34a;--l:#dcfce7;--ll:#f0fdf4;--bg:#f7fbf8;--t:#10261a;--s:#5b6f63;--r:18px;--sh:0 6px 22px rgba(20,83,45,.09)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--t);padding-bottom:40px}
+h1,h2,h3,.brand b,.stat b{font-family:"Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.02em}
+h2{font-size:22px;margin:22px 0 12px}h3{font-size:17px;margin:22px 0 10px}
+.hidden{display:none!important}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#fff;border-bottom:1px solid #e3efe7}
+.brand{display:flex;gap:10px;align-items:center}.brand b{font-size:19px;color:var(--d);display:block;line-height:1}
+.brand small{color:var(--s);font-size:11px}
+nav{position:sticky;top:0;z-index:20;display:flex;gap:6px;overflow-x:auto;padding:10px 12px;background:rgba(255,255,255,.93);backdrop-filter:blur(8px);border-bottom:1px solid #e3efe7;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button{flex:none;border:0;background:var(--ll);color:var(--d);padding:9px 15px;border-radius:99px;font:600 14px Inter,sans-serif;cursor:pointer;transition:.2s}
+nav button.on{background:var(--d);color:#fff}
+.badge{background:var(--m);color:#fff;border-radius:99px;padding:1px 7px;font-size:11px;margin-left:3px}
+main{max-width:820px;margin:0 auto;padding:0 16px}
+.tab{display:none}.tab.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{margin-top:16px;padding:28px 22px;border-radius:26px;color:#fff;background:radial-gradient(circle at 90% 10%,#22c55e55,transparent 45%),linear-gradient(150deg,#14532d,#166534 60%,#15803d)}
+.hello{font-size:13px;color:#bbf7d0;margin-bottom:8px}
+.hero h1{font-size:clamp(30px,8vw,46px);line-height:1.05;margin-bottom:12px}
+.hero p:not(.hello){color:#dcfce7;max-width:46ch;margin-bottom:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:0;background:var(--d);color:#fff;padding:13px 20px;border-radius:14px;font:600 15px Inter,sans-serif;cursor:pointer;transition:.2s;box-shadow:var(--sh)}
+.btn:active{transform:scale(.97)}.btn.light{background:#fff;color:var(--d)}.btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #86efac}
+.btn.sm{padding:8px 14px;font-size:13px;border-radius:10px}.btn.red{background:#b42318}.btn.soft{background:var(--l);color:var(--d);box-shadow:none}
+.ghost{border:1px solid #cfe3d6;background:#fff;color:var(--d);padding:7px 11px;border-radius:10px;font:600 12px Inter,sans-serif;cursor:pointer}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.stat{background:#fff;border-radius:var(--r);padding:16px;box-shadow:var(--sh);display:flex;flex-direction:column}
+.stat span{font-size:22px}.stat b{font-size:30px;color:var(--d);margin-top:4px}.stat small{color:var(--s);font-size:12px}
+.card{background:#fff;border-radius:var(--r);padding:16px;box-shadow:var(--sh)}
+.big{display:flex;gap:14px;align-items:center;margin-top:12px;background:var(--l)}.big span{font-size:34px}.big b{font:800 28px "Bricolage Grotesque";color:var(--d);display:block}.big small{color:var(--s)}
+.feed{list-style:none;display:grid;gap:8px}
+.feed li{background:#fff;border-radius:14px;padding:11px 14px;box-shadow:var(--sh);display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.feed time{color:var(--s);font-size:12px;white-space:nowrap}
+.note{color:var(--s);font-size:12.5px;margin-top:14px}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.filters input{grid-column:1/-1}
+input,select,textarea{width:100%;padding:12px;border:1.5px solid #d5e6db;border-radius:12px;font:inherit;background:#fff;color:var(--t)}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--m);box-shadow:0 0 0 3px #16a34a26}
+.invalid{border-color:#d92d20!important}
+.form{display:grid;gap:14px}.form label{display:grid;gap:6px;font-weight:600;font-size:13.5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.prev{width:100%;max-height:200px;object-fit:cover;border-radius:12px}
+.grid{display:grid;gap:14px}
+.item{background:#fff;border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;cursor:pointer;transition:.2s}
+.item:hover{transform:translateY(-3px)}
+.thumb{height:130px;background:var(--l) center/cover;display:grid;place-items:center;font-size:48px}
+.ib{padding:13px}.ib h4{font-size:16px;margin-bottom:4px}.ib p{color:var(--s);font-size:13px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.pill{font-size:11.5px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--l);color:var(--d)}
+.pill.available{background:#bbf7d0}.pill.requested{background:#fef3c7;color:#92400e}.pill.matched{background:#dbeafe;color:#1e40af}.pill.rescued{background:var(--d);color:#fff}.pill.repair{background:#fee4e2;color:#b42318}.pill.demo{background:#f3f4f6;color:#555}
+.list{display:grid;gap:12px}
+.mrow{display:grid;gap:8px}.pct{font:800 26px "Bricolage Grotesque";color:var(--m)}
+.bar{height:9px;background:var(--l);border-radius:9px;overflow:hidden;margin:4px 0 12px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--m),var(--d));border-radius:9px;transition:width .8s}
+.empty{text-align:center;color:var(--s);padding:30px 16px;background:#fff;border-radius:var(--r);border:1.5px dashed #bfdcc9}
+.modal{position:fixed;inset:0;background:rgba(10,30,18,.55);z-index:50;display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
+.sheet{background:#fff;width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding:18px;animation:up .3s ease}
+@keyframes fade{from{opacity:0}}@keyframes up{from{transform:translateY(40px)}}
+.sheet .thumb{border-radius:16px;height:180px;margin-bottom:12px}
+.sheet h3{margin:0 0 4px;font-size:22px}
+.close{float:right;border:0;background:var(--l);width:34px;height:34px;border-radius:50%;font-size:16px;cursor:pointer}
+.kv{display:grid;grid-template-columns:90px 1fr;gap:5px 10px;font-size:14px;margin:12px 0}.kv dt{color:var(--s)}.kv dd{margin:0;word-break:break-word}
+.tl{list-style:none;border-left:2px solid var(--l);padding-left:14px;display:grid;gap:8px;font-size:13.5px}.tl time{color:var(--s);font-size:12px;display:block}
+#qr{display:grid;place-items:center;padding:14px;background:var(--ll);border-radius:16px;margin:12px 0;gap:6px;text-align:center;font-size:12px;color:var(--s)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,90px);background:var(--d);color:#fff;padding:12px 20px;border-radius:14px;z-index:99;transition:.3s;box-shadow:var(--sh);max-width:90%;text-align:center}
+.toast.show{transform:translate(-50%,0)}.toast.err{background:#b42318}
+@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(4,1fr)}.filters{grid-template-columns:2fr 1fr 1fr 1fr}.filters input{grid-column:auto}.modal{align-items:center}.sheet{border-radius:26px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="#14532d"/><path d="M9 17a7 7 0 0 1 12-5l2 2M23 15a7 7 0 0 1-12 5l-2-2" fill="none" stroke="#bbf7d0" stroke-width="2.4" stroke-linecap="round"/><path d="M23 9v5h-5M9 23v-5h5" fill="none" stroke="#bbf7d0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><b>AGAIN</b><small>The Second-Life Network</small></div>
+  </div>
+  <button class="ghost" id="resetBtn">Reset demo data</button>
+</header>
+<nav id="nav">
+  <button data-t="home" class="on">Home</button>
+  <button data-t="browse">Browse</button>
+  <button data-t="give">Give</button>
+  <button data-t="request">Request</button>
+  <button data-t="matches">Matches <span id="mBadge" class="badge hidden">0</span></button>
+  <button data-t="repair">Repair</button>
+  <button data-t="impact">Impact</button>
+</nav>
+
+<main>
+<section id="home" class="tab on">
+  <div class="hero">
+    <p class="hello">Welcome to your neighbourhood's second-life network</p>
+    <h1>Don't throw it away.<br>Give it another life.</h1>
+    <p>List what you no longer use, ask for what you need, and let AGAIN match the two. Every handover keeps something out of the bin.</p>
+    <div class="row"><button class="btn light" data-go="give">Give an item</button><button class="btn line" data-go="request">Request an item</button></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><span>♻️</span><b id="sRescued">0</b><small>Items rescued</small></div>
+    <div class="stat"><span>🟢</span><b id="sAvail">0</b><small>Items available</small></div>
+    <div class="stat"><span>🤝</span><b id="sMatch">0</b><small>Successful matches</small></div>
+    <div class="stat"><span>₹</span><b id="sSaved">0</b><small>Estimated money saved*</small></div>
+  </div>
+  <h2>Recent community activity</h2>
+  <ul id="feed" class="feed"></ul>
+  <p class="note">*Estimates based on average second-hand values per category. See the Impact tab.</p>
+</section>
+
+<section id="browse" class="tab">
+  <h2>Browse items</h2>
+  <div class="filters">
+    <input id="fq" type="search" placeholder="Search by item name">
+    <select id="fc"></select>
+    <select id="fd"><option value="">Any condition</option><option>New</option><option>Like New</option><option>Good</option><option>Fair</option><option>Needs Repair</option></select>
+    <select id="fs"><option value="">Any availability</option><option value="available">Available</option><option value="requested">Requested</option><option value="matched">Matched</option><option value="rescued">Rescued</option><option value="repair">Needs Repair</option></select>
+  </div>
+  <div id="grid" class="grid"></div>
+</section>
+
+<section id="give" class="tab">
+  <h2>Give an item</h2>
+  <form id="giveForm" class="card form" novalidate>
+    <label>Item name<input name="name" maxlength="60" placeholder="e.g. Engineering Mathematics textbooks"></label>
+    <div class="two"><label>Category<select name="cat" data-cat></select></label>
+    <label>Condition<select name="cond"><option>New</option><option>Like New</option><option selected>Good</option><option>Fair</option><option>Needs Repair</option></select></label></div>
+    <label>Description<textarea name="desc" rows="3" maxlength="300" placeholder="What is it, how old, anything the receiver should know?"></textarea></label>
+    <label>Photo (optional)<input name="img" type="file" accept="image/*"></label>
+    <img id="prev" class="prev hidden" alt="Preview">
+    <label>Pickup location<input name="loc" placeholder="Area / hostel / campus block"></label>
+    <label>Contact (phone or email)<input name="contact" placeholder="9876543210 or you@mail.com"></label>
+    <button class="btn" type="submit">Submit listing</button>
+  </form>
+</section>
+
+<section id="request" class="tab">
+  <h2>Request an item</h2>
+  <form id="reqForm" class="card form" novalidate>
+    <label>What do you need?<input name="name" maxlength="60" placeholder="e.g. Scientific calculator"></label>
+    <label>Category<select name="cat" data-cat></select></label>
+    <label>Why do you need it?<textarea name="need" rows="3" maxlength="300" placeholder="Tell donors how it will be used"></textarea></label>
+    <label>Contact (phone or email)<input name="contact" placeholder="9876543210 or you@mail.com"></label>
+    <button class="btn" type="submit">Submit request</button>
+  </form>
+  <h3>Requests</h3>
+  <div id="reqList" class="list"></div>
+</section>
+
+<section id="matches" class="tab">
+  <h2>Smart matches</h2>
+  <p class="note">AGAIN compares each open request with available items: category (40%) plus item-name similarity (60%). Unavailable items are never suggested.</p>
+  <div id="matchList" class="list"></div>
+</section>
+
+<section id="repair" class="tab">
+  <h2>Repair &amp; reuse</h2>
+  <form id="repForm" class="card form" novalidate>
+    <label>Report a damaged item<select name="item" id="repItem"></select></label>
+    <label>What is damaged?<textarea name="issue" rows="2" maxlength="200" placeholder="e.g. Zip is stuck, strap torn"></textarea></label>
+    <button class="btn" type="submit">Report damage</button>
+  </form>
+  <h3>Items needing repair</h3>
+  <div id="repList" class="list"></div>
+</section>
+
+<section id="impact" class="tab">
+  <h2>Impact dashboard</h2>
+  <div class="stats">
+    <div class="stat"><span>♻️</span><b id="iRescued">0</b><small>Items rescued</small></div>
+    <div class="stat"><span>🎁</span><b id="iDon">0</b><small>Successful donations</small></div>
+    <div class="stat"><span>🔧</span><b id="iRep">0</b><small>Items repaired</small></div>
+    <div class="stat"><span>₹</span><b id="iSaved">0</b><small>Money saved (est.)</small></div>
+  </div>
+  <div class="card big"><span>🌍</span><div><b id="iWaste">0 kg</b><small>Waste avoided (est.)</small></div></div>
+  <h3>Listings by category</h3>
+  <div id="bars" class="card"></div>
+  <p class="note"><b>How we estimate:</b> money saved = average second-hand value of each rescued item by category (Books ₹600, Electronics ₹1500, Bags ₹800, Vehicles ₹3500, Furniture ₹2000, Clothing ₹500, Other ₹400). Waste avoided = typical item weight by category for rescued and repaired items. These are illustrative estimates, not measured data.</p>
+</section>
+</main>
+
+<div id="modal" class="modal hidden"><div class="sheet" id="sheet"></div></div>
+<div id="toast" class="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>"use strict";
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const KEY = "again_v1";
+const CATS = {Books:{i:"📚",v:600,kg:1.5},Electronics:{i:"🔌",v:1500,kg:1},Bags:{i:"🎒",v:800,kg:.8},Vehicles:{i:"🚲",v:3500,kg:14},Furniture:{i:"🪑",v:2000,kg:8},Clothing:{i:"👕",v:500,kg:.6},Other:{i:"📦",v:400,kg:1}};
+const ST = {available:"Available",requested:"Requested",matched:"Matched",rescued:"Rescued",repair:"Needs Repair"};
+const FIX = {
+  Books:"Tape loose pages, re-glue the spine and cover the book in plastic film.",
+  Electronics:"Check cables and battery, clean the contacts with a dry brush, test with another charger.",
+  Bags:"Re-stitch torn seams, replace the zip slider with pliers, wash and air dry.",
+  Vehicles:"Inflate or patch the tyres, oil the chain, tighten bolts and test the brakes.",
+  Furniture:"Tighten screws, fill cracks with wood glue and sand and repaint scratches.",
+  Clothing:"Sew loose buttons and hems, patch small holes and wash before reuse.",
+  Other:"Clean thoroughly, identify the broken part and look for a local repair shop or a how-to video."
+};
+const uid = () => Math.random().toString(36).slice(2, 8).toUpperCase();
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+const now = Date.now;
+let S;
+
+function seed() {
+  const d = 864e5, t = now();
+  const mk = (name, cat, cond, desc, loc, status, ago, extra) => Object.assign({id:uid(), name, cat, cond, desc, loc, contact:"demo@again.example", img:"", status, demo:true, date:t - ago * d, h:[{t:t - ago * d, m:"Listed (demonstration data)"}]}, extra || {});
+  const items = [
+    mk("Engineering textbooks (Maths, Physics)", "Books", "Good", "Set of 1st-year engineering textbooks, lightly highlighted.", "Hostel Block A", "available", 3),
+    mk("Scientific calculator (Casio fx-991)", "Electronics", "Like New", "Works perfectly, spare battery included.", "Library gate", "available", 2),
+    mk("College backpack", "Bags", "Good", "30L backpack with laptop sleeve.", "Main canteen", "rescued", 8),
+    mk("Bicycle (Hero, 21-speed)", "Vehicles", "Fair", "Rides well, needs air in the tyres.", "Hostel Block C", "available", 1),
+    mk("Laptop accessories (mouse, bag, cooler)", "Electronics", "Good", "Wireless mouse, laptop sleeve and cooling pad.", "CS Department", "rescued", 10),
+    mk("Study table", "Furniture", "Needs Repair", "One drawer is jammed.", "Hostel Block B", "repair", 4, {issue:"Drawer rail is broken"})
+  ];
+  items.forEach(i => { if (i.status === "rescued") i.h.push({t:i.date + d, m:"Handed over and marked rescued"}); });
+  const reqs = [
+    {id:uid(), name:"Calculator for exams", cat:"Electronics", need:"Need one for the semester exams.", contact:"demo@again.example", status:"open", demo:true, date:t - d},
+    {id:uid(), name:"Engineering books", cat:"Books", need:"First-year student, cannot afford new books.", contact:"demo@again.example", status:"open", demo:true, date:t - 2 * d}
+  ];
+  return {items, reqs, log:[
+    {t:t - 36e5, m:"Demo: Bicycle (Hero, 21-speed) was listed"},
+    {t:t - 5 * 36e5, m:"Demo: Request for Engineering books was posted"},
+    {t:t - d, m:"Demo: Laptop accessories were rescued"}
+  ]};
+}
+function load() {
+  try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
+  if (!S || !S.items) { S = seed(); save(); }
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); return true; }
+  catch (e) { toast("Storage is full. Try a smaller photo.", 1); return false; }
+}
+function log(m) { S.log.unshift({t:now(), m}); S.log = S.log.slice(0, 15); }
+function hist(it, m) { it.h.push({t:now(), m}); }
+function ago(t) {
+  const m = Math.round((now() - t) / 6e4);
+  return m < 1 ? "just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : Math.round(m / 1440) + " d ago";
+}
+function toast(m, err) {
+  const t = $("#toast"); t.textContent = m; t.className = "toast show" + (err ? " err" : "");
+  clearTimeout(toast.id); toast.id = setTimeout(() => t.className = "toast", 2600);
+}
+const rupee = n => "₹" + Math.round(n).toLocaleString("en-IN");
+const byId = id => S.items.find(i => i.id === id);
+
+/* ---------- stats ---------- */
+function stats() {
+  const r = S.items.filter(i => i.status === "rescued"), fixed = S.items.filter(i => i.fixed);
+  return {
+    rescued:r.length, avail:S.items.filter(i => i.status === "available").length,
+    matches:S.items.filter(i => i.status === "matched" || i.status === "rescued").length,
+    repaired:fixed.length,
+    saved:r.reduce((a, i) => a + CATS[i.cat].v, 0),
+    kg:[...r, ...fixed.filter(i => i.status !== "rescued")].reduce((a, i) => a + CATS[i.cat].kg, 0)
+  };
+}
+
+/* ---------- matching ---------- */
+const toks = s => s.toLowerCase().replace(/[^a-z0-9 ]/g, " ").split(/\s+/).filter(w => w.length > 2).map(w => w.replace(/s$/, ""));
+function score(it, rq) {
+  const a = toks(rq.name), b = toks(it.name);
+  const hit = a.filter(x => b.some(y => x === y || (x.length > 3 && y.length > 3 && (x.includes(y) || y.includes(x))))).length;
+  const sim = a.length ? hit / a.length : 0;
+  if (it.cat !== rq.cat && !sim) return 0;
+  return Math.round((it.cat === rq.cat ? 40 : 0) + sim * 60);
+}
+function suggestions() {
+  const out = [];
+  S.reqs.filter(r => r.status === "open").forEach(r =>
+    S.items.filter(i => i.status === "available").forEach(i => {
+      const p = score(i, r); if (p >= 40) out.push({r, i, p});
+    }));
+  return out.sort((x, y) => y.p - x.p);
+}
+
+/* ---------- rendering ---------- */
+function itemCard(i) {
+  const th = i.img ? `style="background-image:url('${i.img}')"` : "";
+  return `<article class="item" data-open="${i.id}"><div class="thumb" ${th}>${i.img ? "" : CATS[i.cat].i}</div><div class="ib"><h4>${esc(i.name)}</h4><p>📍 ${esc(i.loc)}</p><div class="tags"><span class="pill ${i.status}">${ST[i.status]}</span><span class="pill">${esc(i.cond)}</span><span class="pill">${esc(i.cat)}</span>${i.demo ? '<span class="pill demo">Demo data</span>' : ""}</div></div></article>`;
+}
+const empty = (t, b) => `<div class="empty">${t}${b || ""}</div>`;
+function renderHome() {
+  const s = stats();
+  $("#sRescued").textContent = s.rescued; $("#sAvail").textContent = s.avail;
+  $("#sMatch").textContent = s.matches; $("#sSaved").textContent = rupee(s.saved);
+  $("#feed").innerHTML = S.log.length ? S.log.slice(0, 8).map(l => `<li><span>${esc(l.m)}</span><time>${ago(l.t)}</time></li>`).join("") : `<li>No activity yet. List the first item.</li>`;
+}
+function renderBrowse() {
+  const q = $("#fq").value.trim().toLowerCase(), c = $("#fc").value, d = $("#fd").value, s = $("#fs").value;
+  const list = S.items.filter(i => (!q || i.name.toLowerCase().includes(q)) && (!c || i.cat === c) && (!d || i.cond === d) && (!s || i.status === s));
+  $("#grid").innerHTML = list.length ? list.map(itemCard).join("") : empty("No items match your filters.", `<br><br><button class="btn sm" data-go="give">Give an item</button>`);
+}
+function renderReqs() {
+  $("#reqList").innerHTML = S.reqs.length ? S.reqs.map(r => `<div class="card"><b>${CATS[r.cat].i} ${esc(r.name)}</b> <span class="pill ${r.status === "open" ? "requested" : "matched"}">${r.status === "open" ? "Open" : "Matched"}</span>${r.demo ? ' <span class="pill demo">Demo data</span>' : ""}<p class="note">${esc(r.need)}</p><div class="row"><button class="btn sm red" data-delreq="${r.id}">Delete</button></div></div>`).join("") : empty("No requests yet. Ask for something you need above.");
+}
+function renderMatches() {
+  const m = suggestions(), b = $("#mBadge");
+  b.textContent = m.length; b.classList.toggle("hidden", !m.length);
+  $("#matchList").innerHTML = m.length ? m.map(x => `<div class="card mrow"><div class="pct">${x.p}% match</div><div>Request: <b>${esc(x.r.name)}</b></div><div>Item: <b>${esc(x.i.name)}</b> <span class="pill">${esc(x.i.cond)}</span></div><div class="row"><button class="btn sm" data-match="${x.r.id}|${x.i.id}">Confirm match</button><button class="btn sm soft" data-open="${x.i.id}">View item</button></div></div>`).join("") : empty("No matches right now. Add items or requests and suggestions will appear here.");
+}
+function renderRepair() {
+  const sel = S.items.filter(i => i.status === "available" || i.status === "requested");
+  $("#repItem").innerHTML = sel.length ? sel.map(i => `<option value="${i.id}">${esc(i.name)}</option>`).join("") : `<option value="">No eligible items</option>`;
+  const rp = S.items.filter(i => i.status === "repair");
+  const cats = [...new Set(rp.map(i => i.cat))];
+  $("#repList").innerHTML = rp.length ? cats.map(c => `<h3>${CATS[c].i} ${c}</h3>` + rp.filter(i => i.cat === c).map(i => `<div class="card"><b>${esc(i.name)}</b><p class="note">Issue: ${esc(i.issue || i.desc)}</p><p>🔧 <b>Suggested fix:</b> ${FIX[c]}</p><div class="row" style="margin-top:10px"><button class="btn sm" data-fixed="${i.id}">Mark repaired and available</button><button class="btn sm soft" data-open="${i.id}">Details</button></div></div>`).join("")).join("") : empty("Nothing needs repair. Damaged items you report will show up here.");
+}
+function renderImpact() {
+  const s = stats();
+  $("#iRescued").textContent = s.rescued; $("#iDon").textContent = s.matches; $("#iRep").textContent = s.repaired;
+  $("#iSaved").textContent = rupee(s.saved); $("#iWaste").textContent = s.kg.toFixed(1) + " kg";
+  const max = Math.max(1, ...Object.keys(CATS).map(c => S.items.filter(i => i.cat === c).length));
+  $("#bars").innerHTML = Object.keys(CATS).map(c => { const n = S.items.filter(i => i.cat === c).length; return `<div>${CATS[c].i} ${c} <b>${n}</b></div><div class="bar"><i style="width:${n / max * 100}%"></i></div>`; }).join("");
+}
+function renderAll() { renderHome(); renderBrowse(); renderReqs(); renderMatches(); renderRepair(); renderImpact(); }
+
+/* ---------- item sheet + QR ---------- */
+function itemLink(i) {
+  const c = {i:i.id, n:i.name, c:i.cat, d:i.cond, l:i.loc, s:i.status, t:i.date};
+  return location.href.split("#")[0] + "#i=" + encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(c)))));
+}
+function openItem(id, scanned) {
+  const i = typeof id === "string" ? byId(id) : id;
+  if (!i) return;
+  const local = !!byId(i.id);
+  const th = i.img ? `style="background-image:url('${i.img}')"` : "";
+  const acts = [];
+  if (local) {
+    if (i.status === "available") acts.push(`<button class="btn sm" data-st="requested|${i.id}">Request this item</button>`);
+    if (i.status === "requested") acts.push(`<button class="btn sm soft" data-st="available|${i.id}">Make available again</button>`);
+    if (i.status === "matched") acts.push(`<button class="btn sm" data-st="rescued|${i.id}">Mark handed over (rescued)</button>`);
+    if (i.status === "repair") acts.push(`<button class="btn sm" data-fixed="${i.id}">Mark repaired</button>`);
+    acts.push(`<button class="btn sm red" data-del="${i.id}">Delete</button>`);
+  }
+  const hs = (i.h || [{t:i.date, m:"Listed"}]).slice().reverse().map(h => `<li>${esc(h.m)}<time>${new Date(h.t).toLocaleString()}</time></li>`).join("");
+  $("#sheet").innerHTML = `<button class="close" data-close>✕</button><div class="thumb" ${th}>${i.img ? "" : CATS[i.cat].i}</div><h3>${esc(i.name)}</h3><div class="tags"><span class="pill ${i.status}">${ST[i.status]}</span>${i.demo ? '<span class="pill demo">Demo data</span>' : ""}</div>
+  <dl class="kv"><dt>Category</dt><dd>${esc(i.cat)}</dd><dt>Condition</dt><dd>${esc(i.cond)}</dd><dt>Location</dt><dd>${esc(i.loc)}</dd>${local ? `<dt>About</dt><dd>${esc(i.desc)}</dd><dt>Contact</dt><dd>${esc(i.contact)}</dd>` : ""}<dt>Item ID</dt><dd>${esc(i.id)}</dd></dl>
+  ${scanned && !local ? '<p class="note">Scanned copy: full history is stored on the device that listed this item.</p>' : ""}
+  <div class="row">${acts.join("")}</div><h3 style="font-size:16px;margin-top:18px">Item history</h3><ul class="tl">${hs}</ul>
+  <h3 style="font-size:16px">QR code</h3><div id="qr"></div>`;
+  $("#modal").classList.remove("hidden");
+  const q = $("#qr"), url = itemLink(i);
+  try { new QRCode(q, {text:url, width:170, height:170, colorDark:"#14532d", correctLevel:QRCode.CorrectLevel.L}); q.insertAdjacentHTML("beforeend", "Scan to see this item's details and status"); }
+  catch (e) { q.textContent = "QR library could not load (check internet). Item link: " + url; }
+}
+function closeModal() { $("#modal").classList.add("hidden"); if (location.hash) history.replaceState(null, "", location.pathname + location.search); }
+function checkHash() {
+  const m = location.hash.match(/^#i=(.+)$/); if (!m) return;
+  try {
+    const c = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1])))));
+    openItem(byId(c.i) || {id:c.i, name:c.n, cat:CATS[c.c] ? c.c : "Other", cond:c.d, loc:c.l, status:ST[c.s] ? c.s : "available", date:c.t}, true);
+  } catch (e) { toast("This QR code could not be read.", 1); }
+}
+
+/* ---------- actions ---------- */
+function setStatus(id, st) {
+  const i = byId(id); if (!i) return;
+  i.status = st; hist(i, "Status changed to " + ST[st]);
+  log(i.name + " is now " + ST[st].toLowerCase());
+  save(); renderAll(); openItem(id); toast("Status updated: " + ST[st]);
+}
+function markFixed(id) {
+  const i = byId(id); if (!i) return;
+  i.status = "available"; i.fixed = true; i.cond = "Good"; delete i.issue; hist(i, "Repaired and made available");
+  log(i.name + " was repaired and is available again"); save(); renderAll();
+  if (!$("#modal").classList.contains("hidden")) openItem(id);
+  toast("Repaired. Item is available again.");
+}
+function confirmMatch(rid, iid) {
+  const r = S.reqs.find(x => x.id === rid), i = byId(iid);
+  if (!r || !i || i.status !== "available") return toast("That item is no longer available.", 1);
+  r.status = "matched"; r.item = iid; i.status = "matched"; hist(i, "Matched with request: " + r.name);
+  log("Match confirmed: " + i.name + " → " + r.name); save(); renderAll(); toast("Match confirmed. Arrange the handover.");
+}
+function ask(msg, yes) {
+  const o = document.createElement("div"); o.className = "modal"; o.style.zIndex = 80;
+  o.innerHTML = `<div class="sheet" style="max-width:380px;border-radius:22px;margin:16px"><p style="font-weight:600;margin-bottom:14px">${esc(msg)}</p><div class="row"><button class="btn sm red" data-y>Yes, continue</button><button class="btn sm soft" data-n>Cancel</button></div></div>`;
+  o.onclick = e => { e.stopPropagation(); if (e.target.closest("[data-y]")) { o.remove(); yes(); } else if (e.target.closest("[data-n]") || e.target === o) o.remove(); };
+  document.body.appendChild(o);
+}
+function delItem(id) {
+  const i = byId(id); if (!i) return;
+  ask('Delete "' + i.name + '"? This cannot be undone.', () => {
+    S.items = S.items.filter(x => x.id !== id);
+    S.reqs.forEach(r => { if (r.item === id) { r.status = "open"; delete r.item; } });
+    log("Listing removed: " + i.name); save(); closeModal(); renderAll(); toast("Listing deleted.");
+  });
+}
+function delReq(id) {
+  const r = S.reqs.find(x => x.id === id); if (!r) return;
+  ask('Delete request "' + r.name + '"?', () => { S.reqs = S.reqs.filter(x => x.id !== id); save(); renderAll(); toast("Request deleted."); });
+}
+
+/* ---------- forms ---------- */
+const validContact = v => /^\S+@\S+\.\S+$/.test(v) || /^\+?\d[\d\s-]{8,13}$/.test(v);
+function check(form, rules) {
+  let ok = true; form.querySelectorAll(".invalid").forEach(e => e.classList.remove("invalid"));
+  for (const [n, test, msg] of rules) {
+    const el = form.elements[n];
+    if (!test(el.value.trim())) { el.classList.add("invalid"); if (ok) { toast(msg, 1); el.focus(); } ok = false; }
+  }
+  return ok;
+}
+function readImg(file) {
+  return new Promise(res => {
+    if (!file) return res("");
+    const fr = new FileReader();
+    fr.onload = () => { const im = new Image(); im.onload = () => {
+      const k = Math.min(1, 480 / Math.max(im.width, im.height)), c = document.createElement("canvas");
+      c.width = im.width * k; c.height = im.height * k; c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+      res(c.toDataURL("image/jpeg", .7)); }; im.onerror = () => res(""); im.src = fr.result; };
+    fr.onerror = () => res(""); fr.readAsDataURL(file);
+  });
+}
+const req = (m) => [v => v.length > 1, m], contactRule = ["contact", validContact, "Enter a valid phone number or email."];
+function go(t) {
+  $$(".tab").forEach(e => e.classList.toggle("on", e.id === t));
+  $$("#nav button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function init() {
+  load();
+  $$("[data-cat]").forEach(s => s.innerHTML = Object.keys(CATS).map(c => `<option>${c}</option>`).join(""));
+  $("#fc").innerHTML = `<option value="">All categories</option>` + Object.keys(CATS).map(c => `<option>${c}</option>`).join("");
+  ["#fq", "#fc", "#fd", "#fs"].forEach(s => $(s).addEventListener("input", renderBrowse));
+
+  document.addEventListener("click", e => {
+    const t = e.target.closest("button,[data-open]"); if (!t) { if (e.target.id === "modal") closeModal(); return; }
+    const d = t.dataset;
+    if (t.parentElement && t.parentElement.id === "nav") go(d.t);
+    else if (d.go) go(d.go);
+    else if (d.close !== undefined) closeModal();
+    else if (d.open) openItem(d.open);
+    else if (d.match) confirmMatch(...d.match.split("|"));
+    else if (d.st) { const [s, id] = d.st.split("|"); setStatus(id, s); }
+    else if (d.fixed) markFixed(d.fixed);
+    else if (d.del) delItem(d.del);
+    else if (d.delreq) delReq(d.delreq);
+  });
+  $("#resetBtn").onclick = () => ask("Reset everything to the demonstration data? Your own listings will be removed.", () => { S = seed(); save(); renderAll(); toast("Demo data restored."); });
+  $("#giveForm").elements.img.onchange = async e => { const p = $("#prev"), u = await readImg(e.target.files[0]); p.src = u; p.classList.toggle("hidden", !u); };
+
+  $("#giveForm").onsubmit = async e => {
+    e.preventDefault(); const f = e.target;
+    if (!check(f, [["name", ...req("Enter the item name.")], ["desc", v => v.length > 9, "Describe the item (at least 10 characters)."], ["loc", ...req("Enter the pickup location.")], contactRule])) return;
+    const img = await readImg(f.elements.img.files[0]), cond = f.elements.cond.value;
+    const it = {id:uid(), name:f.elements.name.value.trim(), cat:f.elements.cat.value, cond, desc:f.elements.desc.value.trim(), loc:f.elements.loc.value.trim(), contact:f.elements.contact.value.trim(), img, status:cond === "Needs Repair" ? "repair" : "available", demo:false, date:now(), h:[]};
+    if (it.status === "repair") it.issue = it.desc;
+    hist(it, "Listed on AGAIN"); S.items.unshift(it); log(it.name + " was listed");
+    if (!save()) { S.items.shift(); return; }
+    f.reset(); $("#prev").classList.add("hidden"); renderAll(); toast("Listing submitted. Thank you!"); openItem(it.id);
+  };
+  $("#reqForm").onsubmit = e => {
+    e.preventDefault(); const f = e.target;
+    if (!check(f, [["name", ...req("Enter the item you need.")], ["need", v => v.length > 9, "Explain your need (at least 10 characters)."], contactRule])) return;
+    S.reqs.unshift({id:uid(), name:f.elements.name.value.trim(), cat:f.elements.cat.value, need:f.elements.need.value.trim(), contact:f.elements.contact.value.trim(), status:"open", demo:false, date:now()});
+    log("Request posted: " + f.elements.name.value.trim()); save(); f.reset(); renderAll();
+    const n = suggestions().length; toast(n ? "Request saved. Check Matches!" : "Request saved.");
+  };
+  $("#repForm").onsubmit = e => {
+    e.preventDefault(); const f = e.target, i = byId(f.elements.item.value);
+    if (!i) return toast("Choose an item to report.", 1);
+    if (!check(f, [["issue", ...req("Describe what is damaged.")]])) return;
+    i.status = "repair"; i.issue = f.elements.issue.value.trim(); hist(i, "Damage reported: " + i.issue);
+    log(i.name + " was reported for repair"); save(); f.reset(); renderAll(); toast("Reported. See repair suggestions below.");
+  };
+  renderAll(); checkHash();
+  window.addEventListener("hashchange", checkHash);
+}
+document.addEventListener("DOMContentLoaded", init);
+</script>
+</body>
+</html>
